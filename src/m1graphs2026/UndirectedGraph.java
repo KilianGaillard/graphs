@@ -1,8 +1,10 @@
 package m1graphs2026;
 
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -350,5 +352,26 @@ public class UndirectedGraph extends Graph {
             res.addEdge(e.from().getId(), e.to().getId());
         }
         return res;
+    }
+
+    public boolean isTree() {
+
+        if (nbNodes() == 0 || nbEdges() != nbNodes() - 1) {
+            return false;
+        }
+
+        // If a graph is connected, then during a DFS, only one node will not have predecessor (the root of the tree)
+        Map<Node,NodeVisitInfo> nodeVisit = new HashMap<>();
+        Map<Edge,EdgeVisitType> edgeVisit = new HashMap<>();
+        getDFSWithVisitInfo(nodeVisit, edgeVisit);
+
+        int n_predeccesor_null = 0;
+
+        for(NodeVisitInfo info : nodeVisit.values()) {
+            if(info.getPredecessor() == null) {
+                n_predeccesor_null++;
+            }
+        }
+        return n_predeccesor_null==1;
     }
 }

@@ -2,9 +2,15 @@ package m1TSP2026;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.PriorityQueue;
 import java.util.Set;
+import m1graphs2026.Edge;
+import m1graphs2026.Node;
+import m1graphs2026.UndirectedGraph;
 
 
 public class TSP {
@@ -65,4 +71,62 @@ public class TSP {
 
         return sb.toString();
     }
+
+
+    public NodeInPlane getHometown(){
+
+        if (this.nodes.isEmpty()) {
+            return null;
+        }
+        for (NodeInPlane n : this.nodes) {
+            if (n.getId() == 1) {
+                return n;
+            }
+        }
+
+        List<NodeInPlane> sortedNodes = new ArrayList<>(this.nodes);
+        Collections.sort(sortedNodes);
+        return sortedNodes.get(0);
+    }
+
+    public UndirectedGraph primMinSpanTree() {
+        Map<NodeInPlane,NodeInPlane> father = new HashMap<>();
+        UndirectedGraph result = new UndirectedGraph();
+
+
+        NodeInPlane root = getHometown();
+
+        Map<NodeInPlane,NodePrioQ> entries = new HashMap<>();
+        PriorityQueue<NodePrioQ> Q = new PriorityQueue<>();
+
+        for(NodeInPlane n : nodes){
+            father.put(n,null);
+            int p = n.equals(root) ? 0 : Integer.MAX_VALUE;
+            NodePrioQ entry = new NodePrioQ(n, p);
+            entries.put(n, entry);
+            Q.add(entry);
+        }
+        
+
+        while(!Q.isEmpty()) {
+            NodeInPlane u = (NodeInPlane) Q.poll().getNode();
+            for(NodeInPlane neighbor : this.nodes) {
+                if(Q.contains(entries.get(neighbor))&& u.distanceIntSqWith(neighbor) < entries.get(neighbor).getPriority()) {
+                    father.put(neighbor,u);
+                    Q.remove(entries.get(neighbor));
+                    entries.get(neighbor).setPriority(u.distanceIntSqWith(neighbor));
+                    Q.add(entries.get(neighbor));
+                }
+            }
+        }
+        for(Map.Entry<NodeInPlane,NodeInPlane> entry : father.entrySet()) {
+            result.addNode((Node) entry.getKey());
+            if(entry.getValue()!=null){
+                result.addEdge(new Edge(entry.getKey(),entry.getValue(), (Integer) entry.getKey().distanceIntSqWith(entry.getValue())));
+            }
+            
+        }
+
+        return result;
+     }
 }
