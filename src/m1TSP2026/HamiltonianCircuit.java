@@ -2,6 +2,9 @@ package m1TSP2026;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
+
 
 public class HamiltonianCircuit extends ArrayList<NodeInPlane> {
 
@@ -54,5 +57,9 @@ public class HamiltonianCircuit extends ArrayList<NodeInPlane> {
         }
         sb.append(this.get(0).getId());
         return sb.toString();
+    }
+
+    public List<NodeInPlane> randomHamiltonianCircuit() {
+        int nBornes = ThreadLocalRandom.current().nextInt(1, this.size());
     }
 }

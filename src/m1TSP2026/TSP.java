@@ -174,4 +174,28 @@ public class TSP {
     public static Integer costInt(List<NodeInPlane> hamCirc) {
         return (hamCirc == null) ? 0 : new HamiltonianCircuit(hamCirc).costInt();
     }
+
+
+
+    public List<NodeInPlane> randomHamiltonianCircuit() {
+        List<NodeInPlane> result = new ArrayList<>();
+        if (this.nodes.isEmpty()) {
+            return result;
+        }
+
+        NodeInPlane hometown = getHometown();
+        result.add(hometown);
+        
+        List<NodeInPlane> remaining = new ArrayList<>();
+        for (NodeInPlane n : this.nodes) {
+            if (!n.equals(hometown)) {
+                remaining.add(n);
+            }
+        }
+
+        Collections.shuffle(remaining);
+        result.addAll(remaining);
+
+        return result;
+    }
 }
