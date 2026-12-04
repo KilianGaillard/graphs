@@ -1,5 +1,7 @@
 package m1TSP2026;
 
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -7,6 +9,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.PriorityQueue;
+import java.util.Scanner;
 import java.util.Set;
 import m1graphs2026.Edge;
 import m1graphs2026.Node;
@@ -72,6 +75,40 @@ public class TSP {
         return sb.toString();
     }
 
+    public static TSP fromDotFile(String filename) {
+        return fromDotFile(filename, ".gv");
+    }
+
+    public static TSP fromDotFile(String filename, String extension) {
+        String ext = extension.startsWith(".") ? extension : "." + extension;
+        File file = new File(filename + ext);
+        List<NodeInPlane> nodeList = new ArrayList<>();
+
+        try (Scanner fileScanner = new Scanner(file)) {
+            while (fileScanner.hasNextLine()) {
+                String line = fileScanner.nextLine().trim();
+
+                if (line.isEmpty() || !Character.isDigit(line.charAt(0))) {
+                    continue;
+                }
+
+                String[] tokens = line.replaceAll("[^0-9]+", " ").trim().split("\\s+");
+
+                if (tokens.length >= 3) {
+                    int id = Integer.parseInt(tokens[0]);
+                    int x = Integer.parseInt(tokens[1]);
+                    int y = Integer.parseInt(tokens[2]);
+                    nodeList.add(new NodeInPlane(id, x, y));
+                }
+            }
+        } catch (FileNotFoundException e) {
+            System.err.println("Fichier introuvable : " + file.getPath());
+            return null;
+        }
+
+        return new TSP(nodeList.toArray(new NodeInPlane[0]));
+    }
+
 
     public NodeInPlane getHometown(){
 
@@ -129,37 +166,4 @@ public class TSP {
 
         return result;
      }
-
-
-    public static Double costReal(List<NodeInPlane> hamCirc) {
-        double result = 0.0;
-        if(hamCirc == null || hamCirc.size()<2) {
-            return 0.0;
-        }
-        else {
-            
-            for(int i = 0; i< hamCirc.size(); i++) {
-                NodeInPlane u = hamCirc.get(i);
-                NodeInPlane v = hamCirc.get(i+1);
-                result = result + u.distanceWith(v);
-            }
-        }
-        return result;
-    }
-
-    public static Integer costInt(List<NodeInPlane> hamCirc) {
-        int result = 0;
-        if(hamCirc == null || hamCirc.size()<2) {
-            return 0;
-        }
-        else {
-            
-            for(int i = 0; i< hamCirc.size(); i++) {
-                NodeInPlane u = hamCirc.get(i);
-                NodeInPlane v = hamCirc.get(i+1);
-                result = result + u.distanceIntSqWith(v);
-            }
-        }
-        return result;
-    }
 }
