@@ -166,4 +166,13 @@ public class TSP {
 
         return result;
      }
+
+
+    public static Double costReal(List<NodeInPlane> hamCirc) {
+        return (hamCirc == null) ? 0.0 : new HamiltonianCircuit(hamCirc).costReal();
+    }
+
+    public static Integer costInt(List<NodeInPlane> hamCirc) {
+        return (hamCirc == null) ? 0 : new HamiltonianCircuit(hamCirc).costInt();
+    }
 }
