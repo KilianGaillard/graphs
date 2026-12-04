@@ -64,7 +64,7 @@ public class TSP {
         Collections.sort(sortedNodes);
 
         for(NodeInPlane n : sortedNodes) {
-            sb.append(" ").append(n.getId()).append(" [pos=\"").append(n.getPosition().getX()).append(" ,").append(n.getPosition().getY()).append("!\"]\n");
+            sb.append(" ").append(n.getId()).append(" [pos=\"").append(n.getPosition().getX()).append(",").append(n.getPosition().getY()).append("!\"]\n");
         }
 
         sb.append("}\n");
@@ -129,4 +129,37 @@ public class TSP {
 
         return result;
      }
+
+
+    public static Double costReal(List<NodeInPlane> hamCirc) {
+        double result = 0.0;
+        if(hamCirc == null || hamCirc.size()<2) {
+            return 0.0;
+        }
+        else {
+            
+            for(int i = 0; i< hamCirc.size(); i++) {
+                NodeInPlane u = hamCirc.get(i);
+                NodeInPlane v = hamCirc.get(i+1);
+                result = result + u.distanceWith(v);
+            }
+        }
+        return result;
+    }
+
+    public static Integer costInt(List<NodeInPlane> hamCirc) {
+        int result = 0;
+        if(hamCirc == null || hamCirc.size()<2) {
+            return 0;
+        }
+        else {
+            
+            for(int i = 0; i< hamCirc.size(); i++) {
+                NodeInPlane u = hamCirc.get(i);
+                NodeInPlane v = hamCirc.get(i+1);
+                result = result + u.distanceIntSqWith(v);
+            }
+        }
+        return result;
+    }
 }

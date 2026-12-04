@@ -374,4 +374,5 @@ public class UndirectedGraph extends Graph {
         }
         return n_predeccesor_null==1;
     }
+
 }
