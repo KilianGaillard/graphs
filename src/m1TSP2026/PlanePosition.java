@@ -56,11 +56,15 @@ public class PlanePosition {
     }
 
     public double distanceWith(PlanePosition p){
-        return Math.abs((Math.sqrt(Math.pow((p.x - this.x), 2) + Math.pow((p.y - this.y), 2))));
+        int dx = p.x - this.x;
+        int dy = p.y - this.y;
+        return Math.sqrt(dx * dx + dy * dy);
     }
 
     public int distanceIntSqWith(PlanePosition p){
-        return Math.abs((p.x - this.x) + (p.y - this.y));
+        int dx = p.x - this.x;
+        int dy = p.y - this.y;
+        return dx * dx + dy * dy;
     }
 }
 

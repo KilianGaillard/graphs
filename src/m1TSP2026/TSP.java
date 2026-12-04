@@ -11,7 +11,6 @@ import java.util.Map;
 import java.util.PriorityQueue;
 import java.util.Scanner;
 import java.util.Set;
-import m1graphs2026.Edge;
 import m1graphs2026.Node;
 import m1graphs2026.UndirectedGraph;
 
@@ -159,7 +158,7 @@ public class TSP {
         for(Map.Entry<NodeInPlane,NodeInPlane> entry : father.entrySet()) {
             result.addNode((Node) entry.getKey());
             if(entry.getValue()!=null){
-                result.addEdge(new Edge(entry.getKey(),entry.getValue(), (Integer) entry.getKey().distanceIntSqWith(entry.getValue())));
+                result.addEdge(entry.getKey(), entry.getValue(), entry.getKey().distanceIntSqWith(entry.getValue()));
             }
             
         }
